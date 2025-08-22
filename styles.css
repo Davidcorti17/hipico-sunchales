@@ -1,0 +1,161 @@
+/* ===========================
+   Paleta institucional
+   =========================== */
+:root{
+  --blue-bg:    #0f1c3f;
+  --blue-light: #1b2d5d;
+  --blue-600:   #2563eb;
+  --blue-700:   #1d4ed8;
+
+  --gold-500:   #d4af37;
+  --gold-400:   #fbbf24;
+
+  --white:      #ffffff;
+  --text-dark:  #1e293b;
+  --text:       #0b1220;
+  --text-muted: #64748b;
+
+  --radius:     16px;
+  --shadow:     0 6px 24px rgba(0,0,0,.20);
+
+  --container:  1200px;
+  --gutter:     24px;
+}
+
+/* ===========================
+   Tema general
+   =========================== */
+body.site-theme, body.admin-theme{
+  background: var(--blue-bg);
+  color: var(--white);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height: 100svh;
+}
+
+main{ width:100%; max-width:var(--container); margin:0 auto; padding:0 var(--gutter); }
+
+/* ===========================
+   Header
+   =========================== */
+.site-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px var(--gutter);
+  background:linear-gradient(180deg, var(--blue-light), var(--blue-bg));
+  border-bottom:3px solid var(--gold-500);
+  position:sticky; top:0; z-index:100;
+}
+
+.site-header.sticky{ position:sticky; }
+
+.site-header .brand{ display:flex; gap:14px; align-items:center; }
+.logo{ width:64px; height:64px; border-radius:12px; object-fit:cover; }
+.title h1{ margin:0; font-size:28px; font-weight:800; color:#fff; letter-spacing:.2px; }
+.title span{ font-size:14px; color:var(--gold-400); }
+
+/* ===========================
+   Cards
+   =========================== */
+.card{
+  background:var(--white); color:var(--text-dark);
+  border:2px solid var(--gold-500);
+  border-radius:var(--radius); padding:16px; margin:16px 0;
+  box-shadow:var(--shadow);
+}
+.card-head{ display:flex; justify-content:space-between; margin-bottom:14px; }
+.card-head h2{ margin:0; color:var(--blue-bg); font-size:22px; }
+
+/* ===========================
+   Formularios
+   =========================== */
+.form{ display:grid; gap:14px; grid-template-columns:1fr; }
+@media(min-width:1000px){ .form{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.field{ display:flex; flex-direction:column; gap:6px; }
+label{ font-weight:700; font-size:14px; color:var(--text); }
+
+input, select{
+  border:1px solid #cbd5e1; border-radius:12px;
+  padding:12px; font-size:15px; color:var(--text-dark);
+  background:#f9fafb; box-sizing:border-box;
+}
+input:focus, select:focus{ border-color:var(--blue-600); box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+.chip{ background:#f9fafb; border:1px solid var(--blue-600); border-radius:10px; padding:12px 14px; }
+
+/* ===========================
+   Botones
+   =========================== */
+.btn{ border:none; border-radius:999px; padding:12px 18px; font-weight:700; cursor:pointer; }
+.btn.primary{ background:linear-gradient(180deg,var(--blue-600),var(--blue-700)); color:#fff; }
+.btn.accent{ background:linear-gradient(180deg,var(--gold-500),var(--gold-400)); color:#000; }
+.btn.warn{ background:#dc2626; color:#fff; }
+.btn.ghost{ background:transparent; border:1.5px solid var(--gold-500); color:var(--gold-500); }
+.btn.subtle{ background:#eef2ff; color:#1e293b; }
+.card + .card{ margin-top:18px; }
+
+/* ===========================
+   Listas
+   =========================== */
+.list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+.list li{ background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; display:flex; justify-content:space-between; }
+.muted{ color:var(--text-muted); }
+
+/* ===========================
+   Toast
+   =========================== */
+.toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:64px;
+  background:rgba(15,28,63,.95); color:#fff; padding:10px 14px; border-radius:12px; z-index:120; }
+
+/* ===========================
+   Toolbar (filtros admin)
+   =========================== */
+.toolbar.card{ background:var(--white); border:3px solid var(--gold-500); }
+.toolbar .toolbar-scroll{ display:flex; flex-wrap:wrap; gap:10px; }
+.toolbar .toolbar-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; border-top:1px solid #e2e8f0; padding-top:12px; }
+
+/* ===========================
+   Toggle (ausencias)
+   =========================== */
+.toggle-group{ display:flex; flex-wrap:wrap; gap:10px; }
+.toggle{ display:inline-flex; align-items:center; gap:10px; background:#f9fafb; border:1.5px solid #cbd5e1; border-radius:999px; padding:10px 14px; cursor:pointer; }
+.toggle input{ position:absolute; opacity:0; }
+.toggle span{ font-weight:700; color:#1e293b; }
+.toggle:has(input:checked){ border-color:var(--gold-500); background:#fff7e6; }
+.toggle:has(input:checked) span{ color:#0f172a; }
+
+/* ===========================
+   Tablas
+   =========================== */
+.table-wrap{ width:100%; overflow:auto; }
+.table{ width:100%; border-collapse:collapse; font-size:14px; }
+.table th{ position:sticky; top:0; background:#fff; border-bottom:2px solid #e2e8f0; padding:10px; text-align:left; }
+.table td{ padding:12px 10px; border-bottom:1px solid #e5e7eb; }
+.table-zebra tbody tr:nth-child(odd){ background:#f8fafc; }
+
+/* ===========================
+   Chips de caballos
+   =========================== */
+.tags{ display:flex; gap:10px; flex-wrap:wrap; }
+.tags > span{ display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #e2e8f0; padding:6px 8px; border-radius:12px; }
+.tags > span .btn{ padding:6px 10px; border-radius:10px; border:1px solid #dc2626; color:#dc2626; background:#fff; }
+
+/* ===========================
+   Paneles y organización
+   =========================== */
+.panel{ display:grid; gap:16px; }
+.panel .form-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; } /* +espaciado */
+.panel .form-row input, .panel .form-row select{ flex:1; min-width:180px; }
+.panel .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+.btn-group{ display:flex; gap:8px; }
+
+/* Reglas */
+#view-reglas .grid-sm{ grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+
+/* ===========================
+   Tabbar arriba
+   =========================== */
+.tabbar{
+  position:sticky; top:0; display:flex; gap:6px; padding:8px var(--gutter);
+  background:var(--blue-light); border-bottom:2px solid var(--gold-500); z-index:95;
+}
+.tabbar .tablink{ padding:10px 12px; border-radius:10px; color:#fff; border:1px solid var(--gold-500); text-decoration:none; }
+.tabbar .tablink.active{ background:var(--gold-500); color:#0f172a; font-weight:800; }

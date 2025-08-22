@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Hípico Sunchales — Admin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="logo.jpg">
+</head>
+<body class="admin-theme">
+  <header class="site-header sticky">
+    <div class="brand">
+      <img class="logo" alt="Hípico Sunchales" src="logo.jpg"/>
+      <div class="title">
+        <h1>Administración</h1>
+        <span>Gestión de turnos</span>
+      </div>
+    </div>
+    <a href="index.html" class="btn pill ghost">Volver</a>
+  </header>
+
+  <!-- Tabbar arriba -->
+  <nav class="tabbar" aria-label="Admin navegación">
+    <a href="#turnos" class="tablink active">Turnos</a>
+    <a href="#caballos" class="tablink">Caballos</a>
+    <a href="#reglas" class="tablink">Reglas</a>
+    <a href="#bloqueos" class="tablink">Días</a>
+    <a href="#ausencias" class="tablink">Ausencias</a>
+    <a href="#notifs" class="tablink">Notifs</a>
+  </nav>
+
+  <main id="adminRoot" class="admin-shell">
+    <!-- Login -->
+    <section id="adminLogin" class="card login-card">
+      <div class="card-head">
+        <h2>Acceso administrador</h2>
+        <p class="muted">Demo sin backend — cambiá la clave en <code>admin.js</code></p>
+      </div>
+      <div class="panel">
+        <div class="form-row">
+          <input type="password" id="claveAdmin" class="chip xl" placeholder="Clave" />
+          <div class="actions">
+            <button id="btnIngresar" class="btn primary xl">Ingresar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenido admin -->
+    <section id="adminContent" class="hidden">
+
+      <!-- Filtros -->
+      <section class="toolbar card subtle">
+        <div class="toolbar-scroll">
+          <select id="filtroProfesor" class="chip" aria-label="Filtrar por profesor">
+            <option value="__all__">Todos los profesores</option>
+            <option value="Carolina">Carolina</option>
+            <option value="Daniel">Daniel</option>
+          </select>
+
+          <select id="filtroTipoFecha" class="chip" title="Rango temporal" aria-label="Rango temporal">
+            <option value="__all__">Todo</option>
+            <option value="dia">Día</option>
+            <option value="semana">Semana</option>
+            <option value="mes">Mes</option>
+          </select>
+
+          <input id="filtroDia" class="chip" type="date" style="display:none;" aria-label="Elegir día"/>
+          <input id="filtroSemana" class="chip" type="date" style="display:none;" aria-label="Elegir semana (cualquier día)"/>
+          <input id="filtroMes" class="chip" type="month" style="display:none;" aria-label="Elegir mes"/>
+
+          <select id="filtroCaballo" class="chip" title="Filtrar por caballo" aria-label="Filtrar por caballo">
+            <option value="__all__">Todos los caballos</option>
+          </select>
+
+          <input id="filtroAlumno" class="chip" type="text" placeholder="Alumno (buscar)" aria-label="Buscar por alumno"/>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="btn-group">
+            <button id="btnHoy" class="btn subtle" title="Hoy">Hoy</button>
+            <button id="btnSemana" class="btn subtle" title="Esta semana">Semana</button>
+            <button id="btnMes" class="btn subtle" title="Este mes">Mes</button>
+          </div>
+          <div class="btn-group">
+            <button id="btnLimpiarFiltros" class="btn subtle">Limpiar</button>
+            <button id="btnExportarCSV" class="btn pill">Exportar CSV</button>
+            <button id="btnVaciarTodo" class="btn warn pill">Vaciar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Turnos -->
+      <section data-view id="view-turnos">
+        <section class="card">
+          <div class="card-head"><h2>Turnos</h2></div>
+          <div class="table-wrap">
+            <table class="table table-zebra">
+              <thead>
+                <tr>
+                  <th>Alumno</th>
+                  <th>Profesor</th>
+                  <th>Caballo</th>
+                  <th>Fecha</th>
+                  <th>Horario</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminBody"></tbody>
+            </table>
+            <p id="adminVacio" class="muted" style="display:none;">Sin resultados.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Caballos -->
+      <section data-view id="view-caballos" class="grid">
+        <section class="card">
+          <div class="card-head"><h2>Caballos</h2></div>
+          <div class="panel">
+            <div class="form-row">
+              <input id="nuevoCaballo" class="chip" type="text" placeholder="Nombre (p. ej. Trueno)"/>
+              <div class="actions">
+                <button id="btnAgregarCaballo" class="btn accent">Agregar</button>
+              </div>
+            </div>
+
+            <div class="tags" id="listaCaballos"></div>
+            <p class="muted" style="margin-top:8px;">
+              Tip: tocá <strong>Quitar</strong> al lado del nombre para eliminar un caballo. Si tiene turnos futuros, se cancelan y se generan notificaciones por WhatsApp.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Reglas -->
+      <section data-view id="view-reglas">
+        <section class="card">
+          <div class="card-head"><h2>Reglas recurrentes</h2></div>
+          <div class="panel">
+            <div class="grid-sm">
+              <select id="rrProfesor" class="chip">
+                <option value="Carolina">Carolina</option>
+                <option value="Daniel">Daniel</option>
+              </select>
+              <input id="rrAlumno" class="chip" type="text" placeholder="Alumno"/>
+              <select id="rrDia" class="chip">
+                <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option>
+                <option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option>
+              </select>
+              <input id="rrHora" class="chip" type="time" step="1800" placeholder="08:00"/>
+              <input id="rrDesde" class="chip" type="date"/>
+              <input id="rrHasta" class="chip" type="date"/>
+              <select id="rrCaballo" class="chip"></select>
+            </div>
+            <div class="actions">
+              <button id="btnProgramarRegla" class="btn primary">Programar</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Días sin clases -->
+      <section data-view id="view-bloqueos">
+        <section class="card">
+          <div class="card-head"><h2>Días sin clases (global)</h2></div>
+          <div class="panel">
+            <div class="form-row">
+              <input id="bloqueoFecha" class="chip" type="date" />
+              <div class="actions">
+                <button id="btnAgregarBloqueo" class="btn warn">Agregar día sin clases</button>
+              </div>
+            </div>
+            <div class="tags" id="listaBloqueos"></div>
+            <p class="muted" id="sinBloqueos" style="display:none;">No hay días bloqueados.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Ausencias -->
+      <section data-view id="view-ausencias">
+        <section class="card">
+          <div class="card-head"><h2>Ausencias por profesor</h2></div>
+          <div class="panel">
+            <div class="form-row">
+              <input id="ausenciaFecha" class="chip" type="date" />
+              <div class="toggle-group" role="group" aria-label="Profesores ausentes">
+                <label class="toggle">
+                  <input type="checkbox" id="ausCarolina"/>
+                  <span>Carolina</span>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="ausDaniel"/>
+                  <span>Daniel</span>
+                </label>
+              </div>
+              <div class="actions">
+                <button id="btnAplicarAusencia" class="btn warn">Aplicar ausencia</button>
+              </div>
+            </div>
+            <p class="muted">Se cancelan turnos de los profes seleccionados y se generan notificaciones.</p>
+            <div class="tags" id="listaAusencias"></div>
+            <p class="muted" id="sinAusencias" style="display:none;">No hay ausencias registradas.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Notificaciones -->
+      <section data-view id="view-notifs">
+        <section class="card">
+          <div class="card-head"><h2>Notificaciones pendientes</h2></div>
+          <div class="panel">
+            <div id="notifsWrap" class="list"></div>
+            <p id="sinNotifs" class="muted" style="display:none;">No hay notificaciones pendientes.</p>
+            <div class="actions">
+              <div class="btn-group">
+                <button id="btnExportarNotifs" class="btn pill">Exportar CSV</button>
+                <button id="btnVaciarNotifs" class="btn subtle">Vaciar lista</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+    </section>
+  </main>
+
+  <div id="mensaje" class="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+  <script>
+    (function(){
+      const views = {
+        turnos: document.getElementById('view-turnos'),
+        caballos: document.getElementById('view-caballos'),
+        reglas: document.getElementById('view-reglas'),
+        bloqueos: document.getElementById('view-bloqueos'),
+        ausencias: document.getElementById('view-ausencias'),
+        notifs: document.getElementById('view-notifs'),
+      };
+      const links = Array.from(document.querySelectorAll('.tabbar .tablink'));
+      function show(hash){
+        const key = (hash||'').replace('#','') || 'turnos';
+        Object.entries(views).forEach(([k,el])=> el && (el.style.display = (k===key?'block':'none')));
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href')==='#'+key));
+        const first = views[key]?.querySelector('input,select,button');
+        if (first && window.innerWidth < 768) setTimeout(()=>first.focus(), 10);
+      }
+      window.addEventListener('hashchange', ()=> show(location.hash));
+      show(location.hash);
+    })();
+  </script>
+</body>
+</html>

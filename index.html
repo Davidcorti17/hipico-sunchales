@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hípico Sunchales — Reserva de clases</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.jpg">
+</head>
+<body class="site-theme">
+
+  <header class="site-header">
+    <div class="brand">
+      <img class="logo" alt="Hípico Sunchales"
+           src="logo.jpg"/>
+      <div class="title">
+        <h1>Hípico Sunchales</h1>
+        <span>Reserva de clases</span>
+      </div>
+    </div>
+    <a href="admin.html" class="btn pill ghost">Admin</a>
+  </header>
+
+  <main>
+    <!-- Formulario de reserva -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Reservar turno</h2>
+      </div>
+
+      <!-- IMPORTANTE: IDs alineados con app.js -->
+      <form id="turnoForm" class="form">
+        <div class="field">
+          <label for="nombre">Nombre del alumno</label>
+          <input id="nombre" type="text" required placeholder="Ej: Juan Pérez"/>
+        </div>
+
+        <div class="field">
+          <label for="telefono">WhatsApp (obligatorio)</label>
+          <input id="telefono" type="tel" required placeholder="+54 9 341 1234567"/>
+        </div>
+
+        <div class="field">
+          <label for="profesor">Profesor</label>
+          <select id="profesor" required>
+            <option value="">Seleccionar...</option>
+            <option value="Carolina">Carolina</option>
+            <option value="Daniel">Daniel</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="caballo">Caballo</label>
+          <select id="caballo">
+            <!-- Valor corregido para coincidir con app.js -->
+            <option value="__random__">Aleatorio (entre disponibles)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fecha">Fecha</label>
+          <input id="fecha" type="date" required/>
+        </div>
+
+        <div class="field">
+          <label for="hora">Horario</label>
+          <input id="hora" type="time" step="1800" required/>
+        </div>
+
+        <button type="submit" class="btn primary">Reservar</button>
+
+        <!-- Avisos contextuales (opcionales) -->
+        <p id="bloqueoAviso" class="muted" style="display:none;">Ese día no hay clases (bloqueado por administración).</p>
+        <p id="ausenciaAviso" class="muted" style="display:none;">El profesor seleccionado no da clases ese día.</p>
+      </form>
+    </section>
+
+    <!-- Lista de turnos del alumno -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Mis turnos</h2>
+      </div>
+      <!-- IDs alineados con app.js -->
+      <ul id="listaTurnos" class="list"></ul>
+      <p id="sinTurnos" class="muted">Todavía no reservaste turnos.</p>
+    </section>
+  </main>
+
+  <div id="mensaje" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
